@@ -1,0 +1,9 @@
+  0.00 00_aiden_s1.wav hook 8.6 pause 0.35
+  8.95 01_aiden_s1.wav tender 6.6 pause 0.55
+ 16.09 02_aiden_s1.wav excited, then teasing 5.7 pause 0.7
+ 22.50 03_aiden_s1.wav warm 2.3 pause 0.5
+ 25.27 26_aiden_s1.wav anger 3.8 pause 1.2
+ 30.27 27_aiden_s1.wav heartbreak 8.0 pause 0.75
+ 38.97 28_aiden_s1.wav fond 9.7 pause 0.55
+../listen/2-aiden.wav 49.2 s
+en/2-aiden.wav med 138Hz mean 146 std 47Hz/5.1st 5-95% 17.6st | gaps n=23 med 0.47 p90 0.78 max 1.31 | 49s

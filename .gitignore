@@ -1,0 +1,46 @@
+# npm
+node_modules/
+.npm/
+.npmrc
+npm-debug.log*
+package-lock.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+
+# Voice model and program (downloaded, about 1.8 GB)
+voice/qwen/models/
+voice/qwen/bin/
+voice/qwen/*.zip
+
+# Voice trials (the final narration in voice/qwen/full is kept)
+voice/listen/
+voice/samples/
+voice/tune/
+voice/qwen/aud/
+voice/qwen/igpu/
+voice/qwen/t0/
+voice/qwen/t1/
+voice/qwen/*.wav
+
+# Colab transfer files and first render (the final version is in deliver/)
+colab/up/
+colab/down/
+colab/out/*
+!colab/out/timeline.json
+colab/*.zip
+colab/*.zip.tmp
+build/al/
+
+# Logs and temporary files
+*.log
+*.tmp
+.claude/
+Thumbs.db

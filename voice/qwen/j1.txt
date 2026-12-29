@@ -1,0 +1,12 @@
+  0.00 00_ryan_s1.wav hook 10.8 pause 0.35
+ 11.19 01_ryan_s1.wav tender 7.8 pause 0.55
+ 19.54 02_ryan_s1.wav excited, then teasing 7.2 pause 0.7
+ 27.47 03_ryan_s1.wav warm 3.0 pause 0.5
+ 30.96 26_ryan_s1.wav anger 4.5 pause 1.2
+ 36.68 27_ryan_s1.wav heartbreak 10.8 pause 0.75
+ 48.26 28_ryan_s1.wav fond 8.0 pause 0.55
+ 56.76 33_ryan_s1.wav hyper 20.0 pause 0.12
+ 76.84 35_ryan_s1.wav calm, warm 13.6 pause 0.5
+ 90.97 58_ryan_s1.wav breaking 8.5 pause 1.4
+../listen/1-ryan.wav 100.9 s
+ten/1-ryan.wav med 152Hz mean 162 std 54Hz/5.7st 5-95% 18.5st | gaps n=50 med 0.43 p90 1.08 max 1.54 | 101s

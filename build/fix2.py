@@ -1,0 +1,17 @@
+p=open("build/shots2.py",encoding="utf8").read()
+def r(a,b):
+    global p
+    assert p.count(a)>=1,a;p=p.replace(a,b)
+r('(1.35,1.28),(.5,.52),(.46,.6),a=q)','(1.12,1.0),(.45,.5),(.45,.56),a=q)')
+r('q=io(seg(t,.4,1.6));dot(c,lerp(200,660+350,q),lerp(200,700,q),18,t)','q=io(seg(t,.4,1.4));dot(c,lerp(200,560,q),lerp(700,268,q),18,t)')
+r('skia.Rect(-230,-130,230,130),6,6,P(IVORY if i%2 else INK)','skia.Rect(-195,-120,195,120),6,6,P(IVORY if i%2 else INK)');r('0,24,62 if len(s)<13 else 46','0,20,50 if len(s)<13 else 32')
+r('crop=(.42,.4,.68,.66)','crop=(.55,.5,.93,.8)')
+r('(2.7,2.4),(.76,.62),(.72,.6),rot=lerp(-5,2,t/d)','(2.9,2.5),(.52,.5),(.51,.5),rot=lerp(-5,2,t/d)');r('txt(c,"VAMOLA",420,960','txt(c,"VAMOLA",330,990')
+r('cover(c,"blackclover/visual1.jpg",t/d,(1.7,1.3),(.5,.38),(.5,.36)','cover(c,"blackclover/visual1.jpg",t/d,(1.7,1.3),(.42,.47),(.4,.48)');r('c.drawString(s,110,980,f,P(0xFF000000,.6,blur=14));c.drawString(s,110,980,f,P(IVORY));txt(c,"EPISODES",560,980,90','c.drawString(s,100,900,f,P(0xFF000000,.6,blur=14));c.drawString(s,100,900,f,P(IVORY));txt(c,"EPISODES",105,1000,74')
+r('(1.6,2.3),(.5,.38),(.48,.34)','(1.6,2.2),(.52,.42),(.53,.41)')
+r('txt(c,"POCHITA",960,980','txt(c,"POCHITA",960,1050')
+r('tag(c,"Gachiakuta, Season 1",t);txt(c,"RUDO",250,980','tag(c,"Gachiakuta, Season 1",t,60,80);txt(c,"RUDO",250,980')
+r('t,h=860,a=.12,b=.62,rz=2)','t,h=700,a=.62,b=.9,rz=2)')
+r('txt(c,"BLUE BOX",960,960,170,"big",IVORY,seg(t,.3,.9),sh=18)','txt(c,"BLUE BOX",1500,960,190,"big",0xFF1668A8,seg(t,.3,.9))')
+r('txt(c,"TETSUYA WAKANO",960,990,130','txt(c,"TETSUYA WAKANO",960,1040,120')
+open("build/shots2.py","w",encoding="utf8").write(p)

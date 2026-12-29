@@ -1,0 +1,116 @@
+"""mix.py : score + effects + voice -> build/mix.wav and separate stems for Reelsmith"""
+import sys,json,time;sys.path.insert(0,"build")
+from synth import *;from cues import SH;import soundfile as sf
+from scipy.ndimage import maximum_filter1d,uniform_filter1d
+TL=json.load(open("build/timeline.json"));st=TL["start"];E_=TL["end"];N=int(E_*SR);ix={c:i for i,(c,_,_) in enumerate(SH)};W_=TL["words"]
+def at(c):
+    k=[i for i,(q,_,_) in enumerate(SH) if q.startswith(c)];assert k,c;return st[k[0]] if k[0]<len(st) else None
+t0=time.time();mus=np.zeros((N+SR*8,2))
+def cue(a,b,f,g=1.,fi=.6,fo=1.6):
+    A=0. if a==0 else at(a);Z=E_ if b is None else at(b)
+    if A is None:return
+    Z=E_ if Z is None else Z;d=Z-A+fo;x=f(d)[:int(d*SR)];n=len(x);e=np.minimum(1,np.arange(n)/SR/fi)*np.minimum(1,(n-np.arange(n))/SR/fo);x=x/ (np.sqrt((x**2).mean())+1e-9)*.075;i=int(A*SR);m=min(n,len(mus)-i);mus[i:i+m]+=(x*e[:,None]*g)[:m]
+cue(0,"So which one goes first",lambda d:phonk(d,66,"dark",0,True,5.4),.95,.05,.25)
+cue("My answer starts","Why would you do that",lambda d:wide(d,84,"warm",0,1.),.9,.3,.25)
+cue("The head of WIT","So this version is made",lambda d:sparse(d,"warm",0,58),.85,1.2)
+cue("So this version is made","Chihiro's father",lambda d:wide(d,80,"warm",2,1.),.95,.6)
+cue("Chihiro's father","Then sorcerers kill",lambda d:sparse(d,"sad",-2,50),.7,1.,.2)
+cue("They missed the seventh","Then the joke had",lambda d:phonk(d,70,"dark",-2,True,7),.85,2.,.1)
+cue("A year later it won","Saturday April",lambda d:phonk(d,70,"dark",-2,True,0),1.,.5,.4)
+cue("Summer twenty","Heads up",lambda d:phonk(d,64,"dark",1,True,0),1.05,.1,.4)
+cue("Denji grows up","Then the people he works",lambda d:sparse(d,"sad",0,50),.8,1.,.15)
+cue("He only asks for one","So here's his problem",lambda d:sparse(d,"sad",0,56),.95,1.5)
+cue("So here's his problem","Everybody in this arc",lambda d:phonk(d,64,"dark",1,True,0),1.05,.6)
+cue("Everybody in this arc","TV series Summer",lambda d:sparse(d,"sad",1,50),.8,1.,1.)
+cue("TV series Summer","Okay same summer",lambda d:phonk(d,64,"dark",1,True,0),1.,.1,.2)
+cue("Okay same summer","And somehow it's a love",lambda d:drums(d,152),1.,.02,.06)
+cue("Two awkward kids","Season three has a new",lambda d:sparse(d,"warm",0,60),.8,1.,.5)
+cue("Season three has a new","Sleep in June",lambda d:drums(d,152),.95,.05,.1)
+cue("After that the calendar","And then October",lambda d:tense(d,-1)*.6+wide(d,64,"sad",0,.6)[:len(tense(d,-1))] if False else wide(d,66,"sad",0,.7),.85,1.2,.5)
+oc=at("A dragon swallows")
+cue("A dragon swallows","Across the street",lambda d:wide(d,90,"warm",-3,1.,False),.85,.3,.8)
+cue("Across the street","Now lock the door",lambda d:jazz(d,116),.9,.1,.15)
+cue("Gojo the strongest","And then there's Frieren",lambda d:phonk(d,68,"dark",-1,True,3),1.1,.6,2.6)
+cue("A hero named Himmel","Then she is",lambda d:sparse(d,"fri",0,48),.8,1.5,1.5)
+cue("The whole show comes","So One free evening",lambda d:sparse(d,"fri",0,56)*.7+wide(d,56,"fri",0,.75)[:len(sparse(d,"fri",0,56))]*.6,.95,2.,3.)
+cue("I'd pick Frieren","Right your turn",lambda d:sparse(d,"fri",0,54),.9,1.,1.4)
+cue("Right your turn",None,lambda d:wide(d,84,"warm",0,1.),.95,.3,3.5)
+print("music",round(time.time()-t0));mus=mus[:N]
+fx=np.zeros((N+SR*6,2))
+def F(c,dt,x,g=1.,pan=0):
+    a=at(c)
+    if a is not None and 0<=a+dt<E_:add(fx,x,a+dt,g,pan)
+H=hit()
+for c,g in(("October twenty",.8),("Summer twenty",.7),("Saturday April",.35),("TV series Summer",.6),("Part two is",.8),("Studio Trigger",.45),("Netflix February",.45)):F(c,.08,H,g)
+oi=ix["And then October"]
+if oi<len(st):
+    ow=next(w[1] for w in W_ if w[1]>st[oi]+.5 and w[0].startswith("October"));add(fx,H,ow-.02,1.25);add(fx,gong(),ow,.6)
+for i in range(4):F("All four come",.42+i*.24,stamp(),1.);F("Why",0,tick(),0)
+for i in range(3):F("And you've got",.4+i,tick(1500),.5)
+F("My answer",.1,pen(1.3),1.);F("He's seventeen",0,bed("sea",5),1.);F("No crew",.32,pen(.3),1.6);F("No crew",.87,pen(.3),1.6);F("and he can't",0,drop(),1.2);F("ate a strange",1.5,pop(300),1.3);F("the sea will",0,bed("sea",4),1.4)
+F("The manga began",1.1,tick(1700),1.)
+for i in range(30):F("It's now at",.1+2.1*(i/30)**1.6,tick(2200+i*20),.45)
+F("It's now at",2.2,stamp(),.9)
+for i in range(45):F("I did the maths",.9+3.1*i/45,tick(2600),.28)
+F("No weekends",.72,stamp(),.8);F("No weekends",.87,stamp(),.8);F("Meanwhile",.1,paper(.6),1.);F("Meanwhile",1.4,paper(.4),1.);F("It's called THE",1.25,stamp(),1.5);F("It's called THE",1.6,stamp(),.5);F("If you've ever",.95,stamp(),.7)
+for i in range(7):F("Seven episodes",.15+i*.13,whoosh(.25,400,2500),.35,-.6+i*.2)
+F("It stops around",0,bed("sea",6),1.);F("Chihiro's",.3,drop(),1.1);F("He also makes",.3,steel(1.6),.5);F("He also makes",1.5,steel(1.6),.5)
+for i in range(6):F("Six of them",.1+i*.17,steel(1.5),.42,-.5+i*.2)
+F("Then sorcerers",1.5,H,.9);F("the internet",1.75,stamp(),1.)
+for i in range(16):F("the internet",.3+i*.13,pop(500+i*30),.3,(-1)**i*.6)
+for i in range(8):F("It was a bit",.1+i*.22,pop(450+i*50),.6,(-1)**i*.4)
+F("A year later",.85,H,.5);F("But a page",.7,steel(),.6);F("Animation has",1.6,whoosh(.35,500,9000),1.2);F("Animation has",1.72,steel(2.5),1.)
+for i in range(12):F("Fans have",.1+i*.09,whoosh(.2,800,8000),.3,-.7+i*.12)
+F("Saturday April",1.15,drop(),1.2);F("No pressure",1.,drop(),.7)
+for c in("Heads up","Spoiler for","Big spoilers"):F(c,.05,beep(),1.);F(c,.3,beep(),1.)
+for i in range(9):F("Denji grows",.2+i*.28,stamp(),.55,-.3+(i%3)*.3)
+F("Most nights",0,bed("room",4),1.2)
+for a in(.55,1.35,2.1):F("Then the people",a,H,1.)
+for c,n in(("And Pochita gives",5),("He only asks",5),("Everybody in this",4)):
+    for i in range(n):F(c,.1+i*1/1.05,heart(),.8)
+F("One of them",.8,pen(.5),1.6);F("That's on the",.95,pen(.25),1.4);F("That's on the",1.3,pen(.25),1.4)
+for i in range(6):F("Assassins are",.2+i*.2,whoosh(.8,300,2400),.3,-.6+i*.25)
+F("Okay same",0,H,.8)
+for c in("Momo believes","Okarun believes"):F(c,0,pop(300),1.);F(c,.75,pen(.25),1.5);F(c,1.6,pen(.25),1.5)
+F("and they're both",.02,H,.8);F("He gets cursed",0,whoosh(1.4,400,4000),.8);F("she gets abd",0,whoosh(.9,200,6000),.8);F("then there's a crab",0,pop(700),1.2);F("there's a haunted",0,pop(240),1.2);F("and season two",0,H,.6);F("and the robot",.8,gong(),1.3);F("and the robot",.8,H,1.)
+F("and the Slit",.05,steel(1.4),.8);F("Science SARU",1.,H,.8);F("Sleep in June",.2,whoosh(1.2,150,500),.6)
+for i in range(4):F("After that",.3+i,tick(1300),.5)
+F("Black Clover has",2.1,stamp(),1.3)
+for i in range(25):F("Blue Lock shut",1.2+i*.1,tick(1800),.35,-.6+.05*i)
+for i in range(12):F("The official",.5+i*.1,tick(3200),.4)
+F("They threw",0,bed("wind",4),2.);F("date not",.05,stamp(),1.2);F("And Blue Box",0,bed("sea",3),.6)
+i=ix["It's the softest show here"]
+if i+1<len(st):add(fx,stamp(),st[i]+(st[i+1]-st[i])*.62,1.1)
+for i in range(4):F("He's broke",1.+i*.35,pen(.25),1.3)
+F("A dragon swallows",.2,whoosh(1.6,80,600),1.2);F("So he starts",0,bed("rain",4),.9);F("She's also",1.,stamp(),1.4)
+for i in range(4):F("She's also",.3+i*.12,pen(.15),1.2)
+F("He's a spy",.5,paper(.4),1.);F("He's a spy",1.25,paper(.4),1.);F("Now lock",.95,stamp(),1.6);F("Now lock",1.,steel(.8),.4);F("Gojo",1.2,whoosh(1.4,3000,150,True),.7);F("Gojo",2.5,H,.8)
+for i in range(5):F("And he's turned",.6+i*.28,H,.5)
+for i in range(19):F("Go nineteen",.7+i*.13,tick(1500),.7)
+F("It's from MAPPA",.95,pen(.5),1.5);F("It's from MAPPA",1.75,pen(.4),1.5)
+def B_(c0,c1,k,g,f=1.5):
+    a,b=at(c0),at(c1)
+    if a is not None:b=b or E_;x=bed(k,b-a+f);add(fx,x,a,g)
+B_("And then there's Frieren","Frieren stands","wind",1.3);B_("Frieren stands","The whole show","rain",1.1,2.5);B_("October They","So One free","wind",.9)
+F("Season three takes",1.,steel(3.),.22);F("I'd pick",.1,pluck(74),.6)
+for i in range(3):F("So One free",.2+i,tick(1500),.5)
+for i in range(12):F("Right your",1.6+i*.24,paper(.35),.8,(-1)**i*.3)
+F("Just one",.1,stamp(),1.);F("No top",.6,pen(.7),2.2);F("Which one are",.1,pluck(76),.7)
+from render_how import how_
+for i in range(1,len(st)):
+    k,T_=how_(i)
+    if k in("slide","whip","push","up","gallery"):add(fx,whoosh(max(.35,T_+.1),350,3800),st[i]-.06,.32)
+    elif k in("zoom","dive"):add(fx,whoosh(T_+.2,150,5000),st[i]-.05,.7)
+    elif k=="glass":[add(fx,steel(1.),st[i]+u,.5) for u in(0,.05,.13,.2)];add(fx,paper(.5),st[i]+.05,1.)
+    elif k=="tear":add(fx,paper(.6),st[i],2.4)
+    elif k=="ink":add(fx,whoosh(1.1,100,700),st[i],.8)
+    elif k=="eclipse":add(fx,whoosh(1.,1200,90),st[i]-.1,.8)
+fx=fx[:N]*.42;fx=fx+rev(fx,"room",.25)*.25;print("effects",round(time.time()-t0))
+v,_=sf.read("build/voice_raw.wav");v=v[:N];v=np.pad(v,(0,N-len(v)))
+v=hp(v,75);v=v+bp(v,2500,5200)*.22+lp(hp(v,120),260)*.12
+env=np.sqrt(uniform_filter1d(v**2,int(.03*SR))+1e-10);db=20*np.log10(env);gr=np.where(db>-21,-(db+21)*.38,0);v*=10**(uniform_filter1d(gr,int(.02*SR))/20)*1.5
+act=(env>.006).astype(float);act=maximum_filter1d(act,int(.55*SR));duck=1-uniform_filter1d(act,int(.35*SR))*.55
+mus*=duck[:,None];V=np.stack([v,v],1)+rev(v*1.,"room",.06)*.06
+mixd=V+mus+fx;pk=np.abs(mixd).max();print("peak",round(pk,2));mixd=np.tanh(mixd*.98)
+for n,x in(("voice",V),("music",mus),("effects",fx),("mix",mixd)):sf.write(f"build/{n}.wav",np.clip(x,-1,1).astype(np.float32),SR,subtype="PCM_16")
+print("done",round(time.time()-t0))
