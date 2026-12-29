@@ -44,3 +44,13 @@ build/al/
 *.tmp
 .claude/
 Thumbs.db
+
+# Other people's videos and copies made from them (study only, not ours to publish)
+colab/*.mp4
+study/tanmay/
+study/assets.jpg
+
+# Rebuilt or duplicate audio
+short/mix_*.wav
+voice/hindi/out/
+voice/hindi/*.tar

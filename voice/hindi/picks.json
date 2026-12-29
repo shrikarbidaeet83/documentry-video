@@ -1,0 +1,180 @@
+{
+ "A": {
+  "joke3": [
+   {
+    "file": "round1/AL3a_s2.wav",
+    "up": -2,
+    "wide": 1.3,
+    "speed": 0.95,
+    "gap": 0.7,
+    "end": 0,
+    "db": -2
+   },
+   {
+    "file": "round2/AL3b_s2.wav",
+    "up": -2,
+    "wide": 1.2,
+    "speed": 0.95,
+    "gap": 0.75,
+    "end": 0,
+    "db": -3
+   },
+   {
+    "file": "round2/AL3c_s6.wav",
+    "up": 1,
+    "wide": 1.6,
+    "speed": 1.08,
+    "gap": 0,
+    "end": 2,
+    "db": 2
+   }
+  ],
+  "joke4": [
+   {
+    "file": "round1/AL4a_s2.wav",
+    "up": 2,
+    "wide": 1.5,
+    "speed": 1,
+    "gap": 0.35,
+    "end": 2,
+    "db": 1
+   },
+   {
+    "file": "round2/AL4b_s3.wav",
+    "up": 5,
+    "wide": 1.8,
+    "speed": 1.05,
+    "gap": 0.6,
+    "end": 0,
+    "db": 1
+   },
+   {
+    "file": "round2/AL4c_s2.wav",
+    "up": -4,
+    "wide": 0.8,
+    "speed": 0.88,
+    "gap": 0,
+    "end": -2,
+    "db": -3
+   }
+  ],
+  "joke5": [
+   {
+    "file": "round2/AL5a_s3.wav",
+    "up": -4,
+    "wide": 1,
+    "speed": 0.93,
+    "gap": 0.6,
+    "end": -1,
+    "db": -1
+   },
+   {
+    "file": "round2/AL5b_s5.wav",
+    "up": 1,
+    "wide": 1.4,
+    "speed": 1.1,
+    "gap": 0.4,
+    "end": 4,
+    "db": 1
+   },
+   {
+    "file": "round2/AL5c_s4.wav",
+    "up": 2,
+    "wide": 1.5,
+    "speed": 1.05,
+    "gap": 0,
+    "end": 3,
+    "db": 3
+   }
+  ]
+ },
+ "B": {
+  "joke3": [
+   {
+    "file": "round1/BL3a_s1.wav",
+    "up": -2,
+    "wide": 1.2,
+    "speed": 0.95,
+    "gap": 0.7,
+    "end": 0,
+    "db": -2
+   },
+   {
+    "file": "round2/BL3b_s2.wav",
+    "up": -1,
+    "wide": 1.2,
+    "speed": 0.95,
+    "gap": 0.75,
+    "end": 0,
+    "db": -3
+   },
+   {
+    "file": "round2/BL3c_s5.wav",
+    "up": 0,
+    "wide": 1.5,
+    "speed": 1.08,
+    "gap": 0,
+    "end": 2,
+    "db": 2
+   }
+  ],
+  "joke4": [
+   {
+    "file": "round1/BL4a_s2.wav",
+    "up": 2,
+    "wide": 1.5,
+    "speed": 1,
+    "gap": 0.35,
+    "end": 2,
+    "db": 1
+   },
+   {
+    "file": "round2/BL4b_s3.wav",
+    "up": 6,
+    "wide": 1.8,
+    "speed": 1.05,
+    "gap": 0.6,
+    "end": 0,
+    "db": 1
+   },
+   {
+    "file": "round2/BL4c_s4.wav",
+    "up": -2,
+    "wide": 1,
+    "speed": 0.88,
+    "gap": 0,
+    "end": -2,
+    "db": -3
+   }
+  ],
+  "joke5": [
+   {
+    "file": "round2/BL5a_s3.wav",
+    "up": -3,
+    "wide": 1,
+    "speed": 0.93,
+    "gap": 0.6,
+    "end": -1,
+    "db": -1
+   },
+   {
+    "file": "round2/BL5b_s5.wav",
+    "up": 3,
+    "wide": 1.6,
+    "speed": 1.1,
+    "gap": 0.4,
+    "end": 5,
+    "db": 1
+   },
+   {
+    "file": "round2/BL5c_s3.wav",
+    "up": 4,
+    "wide": 1.5,
+    "speed": 1.05,
+    "gap": 0,
+    "end": 4,
+    "db": 3
+   }
+  ]
+ }
+}
